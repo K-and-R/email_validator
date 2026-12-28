@@ -133,6 +133,7 @@ RSpec.describe EmailValidator do
         'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ@letters-in-local.dev',
         '01234567890@numbers-in-local.dev',
         'a@single-character-in-local.dev',
+        "#{'a.' * 31}ab@exactly-sixty-four-characters.dev",
         'one-character-third-level@a.example.com',
         'single-character-in-sld@x.dev',
         'local@dash-in-sld.com',
@@ -492,6 +493,7 @@ RSpec.describe EmailValidator do
         'domain-beginning-with-dash@-example.com',
         'domain-ending-with-dash@example-.com',
         'the-local-part-is-invalid-if-it-is-longer-than-sixty-four-characters@sld.dev',
+        "#{'a.' * 32}a@sixty-five-characters-including-dots.dev",
         "domain-too-long@t#{".#{'o' * 63}" * 5}.long",
         "user@example.com<script>alert('hello')</script>"
       ]).flatten.each do |email|

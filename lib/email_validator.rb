@@ -131,8 +131,9 @@ class EmailValidator < ActiveModel::EachValidator
     end
 
     def local_part_pattern
-      # the `dot-atom-text` spec, but with a 64 character limit
-      "#{atom_char}(?:\\.?#{atom_char}){,63}"
+      # Count dots toward the 64-character limit, even without a domain in RFC mode.
+      '(?=[^@]{1,64}(?:@|\z))' \
+      "#{atom_char}(?:\\.?#{atom_char})*"
     end
 
     def domain_part_pattern(options)
